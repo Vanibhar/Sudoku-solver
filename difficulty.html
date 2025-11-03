@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Difficulty</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="lavender-bg">
+  <div class="glass-card difficulty-card">
+    <h1>Choose Difficulty</h1>
+    <div class="difficulty-buttons">
+      <button class="btn" onclick="setDifficulty('easy')">Easy</button>
+      <button class="btn" onclick="setDifficulty('medium')">Medium</button>
+      <button class="btn" onclick="setDifficulty('hard')">Hard</button>
+    </div>
+  </div>
+
+  <script>
+    function setDifficulty(level) {
+      localStorage.setItem('difficulty', level);
+      window.location.href = 'sudoku.html';
+    }
+  </script>
+</body>
+</html>

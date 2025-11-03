@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudoku Solver | Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="lavender-bg">
+  <div class="glass-card login-card">
+    <h1>Sudoku Solver</h1>
+    <p class="subtitle">Login or Sign Up</p>
+    
+    <input type="text" id="username" placeholder="Username" class="input-box">
+    <input type="password" id="password" placeholder="Password" class="input-box">
+    
+    <div class="button-row">
+      <button id="loginBtn" class="btn">Login</button>
+      <button id="signupBtn" class="btn">Sign Up</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginBtn').addEventListener('click', () => {
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value.trim();
+      const stored = JSON.parse(localStorage.getItem('users') || '{}');
+      if (stored[u] && stored[u] === p) {
+        localStorage.setItem('currentUser', u);
+        window.location.href = "difficulty.html";
+      } else {
+        alert("Invalid credentials or user not found.");
+      }
+    });
+
+    document.getElementById('signupBtn').addEventListener('click', () => {
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value.trim();
+      if (!u || !p) return alert("Enter username and password");
+      const stored = JSON.parse(localStorage.getItem('users') || '{}');
+      if (stored[u]) return alert("User already exists");
+      stored[u] = p;
+      localStorage.setItem('users', JSON.stringify(stored));
+      alert("Signup successful! You can login now.");
+    });
+  </script>
+</body>
+</html>
